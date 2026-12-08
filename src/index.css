@@ -256,6 +256,11 @@ html.light .text-gradient-emerald {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .reveal-on-scroll {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
   .sky-cloud-drift-1,
   .sky-cloud-drift-2,
   .sky-cloud-drift-3,

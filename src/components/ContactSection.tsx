@@ -14,6 +14,7 @@ import {
 import confetti from 'canvas-confetti';
 import { BioData } from '../types';
 import { resolveSocialLinks } from '../lib/socialLinks';
+import { RevealOnScroll } from './RevealOnScroll';
 
 interface ContactSectionProps {
   bioData: BioData;
@@ -72,18 +73,20 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ bioData }) => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Heading */}
-        <div className="text-center max-w-3xl mx-auto mb-16 space-y-3 bg-white/92 md:bg-white/78 dark:bg-transparent md:backdrop-blur-md dark:backdrop-blur-none rounded-3xl px-6 py-6 sm:px-10 sm:py-7 dark:p-0 border border-white/80 dark:border-transparent shadow-lg shadow-sky-950/5 dark:shadow-none dark:drop-shadow-[0_2px_12px_rgba(0,0,0,0.75)]">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/25">
-            <MessageSquare size={14} />
-            <span>GET IN TOUCH</span>
+        <RevealOnScroll delay={0}>
+          <div className="text-center max-w-3xl mx-auto mb-16 space-y-3 bg-white/92 md:bg-white/78 dark:bg-transparent md:backdrop-blur-md dark:backdrop-blur-none rounded-3xl px-6 py-6 sm:px-10 sm:py-7 dark:p-0 border border-white/80 dark:border-transparent shadow-lg shadow-sky-950/5 dark:shadow-none dark:drop-shadow-[0_2px_12px_rgba(0,0,0,0.75)]">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/25">
+              <MessageSquare size={14} />
+              <span>GET IN TOUCH</span>
+            </div>
+            <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+              Let's Build Something <span className="font-serif-instrument italic font-normal text-gradient-emerald">Remarkable</span>
+            </h2>
+            <p className="text-slate-600 dark:text-gray-300 text-sm sm:text-base">
+              Have a project in mind, need custom YouTube thumbnails, or want high-velocity short-form edits? Reach out directly or order via Fiverr.
+            </p>
           </div>
-          <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-            Let's Build Something <span className="font-serif-instrument italic font-normal text-gradient-emerald">Remarkable</span>
-          </h2>
-          <p className="text-slate-600 dark:text-gray-300 text-sm sm:text-base">
-            Have a project in mind, need custom YouTube thumbnails, or want high-velocity short-form edits? Reach out directly or order via Fiverr.
-          </p>
-        </div>
+        </RevealOnScroll>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           
@@ -91,6 +94,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ bioData }) => {
           <div className="lg:col-span-5 space-y-4">
             
             {/* Email Card */}
+            <RevealOnScroll delay={0}>
             <div className="bg-white dark:bg-[#0f1623] border border-slate-200 dark:border-white/10 rounded-2xl p-6 shadow-lg dark:shadow-xl space-y-3">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
@@ -116,8 +120,10 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ bioData }) => {
                 </button>
               </div>
             </div>
+            </RevealOnScroll>
 
             {/* Phone & WhatsApp Card */}
+            <RevealOnScroll delay={70}>
             <div className="bg-white dark:bg-[#0f1623] border border-slate-200 dark:border-white/10 rounded-2xl p-6 shadow-lg dark:shadow-xl space-y-3">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
@@ -156,8 +162,10 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ bioData }) => {
                 </div>
               </div>
             </div>
+            </RevealOnScroll>
 
             {/* Social & Messaging Links Card */}
+            <RevealOnScroll delay={140}>
             <div className="bg-white dark:bg-[#0f1623] border border-slate-200 dark:border-white/10 rounded-2xl p-6 shadow-lg dark:shadow-xl space-y-3">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-gray-400">
@@ -170,6 +178,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ bioData }) => {
 
               <div className="grid grid-cols-4 gap-2 sm:gap-2.5">
                 {/* LinkedIn */}
+                <RevealOnScroll delay={160} yOffset={14}>
                 <a
                   href={socialLinks.linkedinUrl}
                   target="_blank"
@@ -193,8 +202,10 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ bioData }) => {
                   </svg>
                   <span className="text-[11px] font-medium">LinkedIn</span>
                 </a>
+                </RevealOnScroll>
 
                 {/* Facebook */}
+                <RevealOnScroll delay={215} yOffset={14}>
                 <a
                   href={socialLinks.facebookUrl}
                   target="_blank"
@@ -222,8 +233,10 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ bioData }) => {
                   </svg>
                   <span className="text-[11px] font-medium">Facebook</span>
                 </a>
+                </RevealOnScroll>
 
                 {/* Instagram */}
+                <RevealOnScroll delay={270} yOffset={14}>
                 <a
                   href={socialLinks.instagramUrl}
                   target="_blank"
@@ -268,8 +281,10 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ bioData }) => {
                   </svg>
                   <span className="text-[11px] font-medium">Instagram</span>
                 </a>
+                </RevealOnScroll>
 
                 {/* WhatsApp */}
+                <RevealOnScroll delay={325} yOffset={14}>
                 <a
                   href={socialLinks.whatsappUrl}
                   target="_blank"
@@ -295,10 +310,13 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ bioData }) => {
                   </svg>
                   <span className="text-[11px] font-medium">WhatsApp</span>
                 </a>
+                </RevealOnScroll>
               </div>
             </div>
+            </RevealOnScroll>
 
             {/* Location & Timezone Card */}
+            <RevealOnScroll delay={210}>
             <div className="bg-white dark:bg-[#0f1623] border border-slate-200 dark:border-white/10 rounded-2xl p-6 shadow-lg dark:shadow-xl space-y-2">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-600 dark:text-purple-400">
@@ -315,8 +333,10 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ bioData }) => {
                 Working smoothly with international clients across US, UK, Europe, Australia & Asia time zones.
               </p>
             </div>
+            </RevealOnScroll>
 
             {/* Fiverr Gig Highlight Banner */}
+            <RevealOnScroll delay={280}>
             <div className="bg-gradient-to-tr from-emerald-50 via-white to-teal-50 dark:from-[#1dbf73]/20 dark:via-[#0f1623] dark:to-emerald-950/20 border border-emerald-200 dark:border-[#1dbf73]/30 rounded-2xl p-6 shadow-lg dark:shadow-xl">
               <div className="flex items-center justify-between mb-2">
                 <span className="text-xs font-mono font-bold text-[#1dbf73]">FIVERR VERIFIED SERVICES</span>
@@ -337,11 +357,13 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ bioData }) => {
                 <ExternalLink size={14} />
               </a>
             </div>
+            </RevealOnScroll>
 
           </div>
 
           {/* Right Column: Inquiry Form */}
-          <div className="lg:col-span-7 bg-white dark:bg-[#0f1623] border border-slate-200 dark:border-white/10 rounded-3xl p-6 sm:p-10 shadow-lg dark:shadow-xl">
+          <RevealOnScroll delay={120} className="lg:col-span-7">
+          <div className="bg-white dark:bg-[#0f1623] border border-slate-200 dark:border-white/10 rounded-3xl p-6 sm:p-10 shadow-lg dark:shadow-xl">
             <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-6 flex items-center gap-2">
               <Sparkles size={18} className="text-emerald-600 dark:text-emerald-400" />
               <span>Send a Quick Project Inquiry</span>
@@ -431,6 +453,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ bioData }) => {
             )}
 
           </div>
+          </RevealOnScroll>
 
         </div>
 

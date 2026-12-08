@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import { GigItem, Category } from '../types';
 import { getYouTubeThumbnailUrl } from '../lib/youtube';
+import { RevealOnScroll } from './RevealOnScroll';
 
 interface ShowcaseSectionProps {
   gigs: GigItem[];
@@ -43,46 +44,54 @@ export const ShowcaseSection: React.FC<ShowcaseSectionProps> = ({
         
         {/* Section Heading */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-          <div className="space-y-3 max-w-2xl bg-white/92 md:bg-white/78 dark:bg-transparent md:backdrop-blur-md dark:backdrop-blur-none rounded-3xl p-6 sm:p-7 dark:p-0 border border-white/80 dark:border-transparent shadow-lg shadow-sky-950/5 dark:shadow-none dark:drop-shadow-[0_2px_12px_rgba(0,0,0,0.75)]">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/25">
-              <Layers size={14} />
-              <span>FREELANCING GIGS & SHOWCASE</span>
+          <RevealOnScroll className="max-w-2xl" delay={0}>
+            <div className="space-y-3 bg-white/92 md:bg-white/78 dark:bg-transparent md:backdrop-blur-md dark:backdrop-blur-none rounded-3xl p-6 sm:p-7 dark:p-0 border border-white/80 dark:border-transparent shadow-lg shadow-sky-950/5 dark:shadow-none dark:drop-shadow-[0_2px_12px_rgba(0,0,0,0.75)]">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/25">
+                <Layers size={14} />
+                <span>FREELANCING GIGS & SHOWCASE</span>
+              </div>
+              <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+                Featured Work & <span className="font-serif-instrument italic font-normal text-gradient-emerald">Live Demos</span>
+              </h2>
+              <p className="text-slate-600 dark:text-gray-300 text-sm sm:text-base">
+                Explore recent graphics designs, viral video edits, and generative AI concept productions. Click any card to preview media or order.
+              </p>
             </div>
-            <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-              Featured Work & <span className="font-serif-instrument italic font-normal text-gradient-emerald">Live Demos</span>
-            </h2>
-            <p className="text-slate-600 dark:text-gray-300 text-sm sm:text-base">
-              Explore recent graphics designs, viral video edits, and generative AI concept productions. Click any card to preview media or order.
-            </p>
-          </div>
+          </RevealOnScroll>
 
           {/* Filter Pills */}
-          <div className="flex flex-wrap items-center gap-2 bg-white dark:bg-white/[0.03] p-1.5 rounded-2xl border border-slate-200 dark:border-white/10 shadow-sm dark:shadow-none">
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                onClick={() => setActiveCategory(cat)}
-                className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all duration-200 ${
-                  activeCategory === cat
-                    ? 'bg-emerald-500 text-white shadow-md shadow-emerald-500/20 font-semibold'
-                    : 'text-slate-600 dark:text-gray-400 hover:text-slate-950 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5'
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
+          <RevealOnScroll delay={100}>
+            <div className="flex flex-wrap items-center gap-2 bg-white dark:bg-white/[0.03] p-1.5 rounded-2xl border border-slate-200 dark:border-white/10 shadow-sm dark:shadow-none">
+              {categories.map((cat) => (
+                <button
+                  key={cat}
+                  onClick={() => setActiveCategory(cat)}
+                  className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all duration-200 ${
+                    activeCategory === cat
+                      ? 'bg-emerald-500 text-white shadow-md shadow-emerald-500/20 font-semibold'
+                      : 'text-slate-600 dark:text-gray-400 hover:text-slate-950 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5'
+                  }`}
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
+          </RevealOnScroll>
         </div>
 
         {/* Gigs Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {filteredGigs.map((gig) => {
+          {filteredGigs.map((gig, idx) => {
             const isVideo = gig.mediaType === 'video';
 
             return (
-              <div
+              <RevealOnScroll
                 key={gig.id}
-                className="group relative bg-white dark:bg-[#0f1623] border border-slate-200 dark:border-white/10 rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl hover:border-emerald-500/50 dark:hover:border-emerald-500/40 transition-all duration-300 flex flex-col justify-between"
+                delay={Math.min(idx, 5) * 75}
+                className="h-full"
+              >
+              <div
+                className="group relative h-full bg-white dark:bg-[#0f1623] border border-slate-200 dark:border-white/10 rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl hover:border-emerald-500/50 dark:hover:border-emerald-500/40 transition-all duration-300 flex flex-col justify-between"
               >
                 {/* Media Thumbnail Container */}
                 <div 
@@ -192,6 +201,7 @@ export const ShowcaseSection: React.FC<ShowcaseSectionProps> = ({
                 </div>
 
               </div>
+              </RevealOnScroll>
             );
           })}
         </div>
