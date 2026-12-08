@@ -3,11 +3,9 @@ import {
   ArrowRight, 
   MapPin, 
   Sparkles, 
-  CheckCircle2, 
   Video, 
   Palette, 
   Cpu, 
-  Download, 
   MessageSquare,
   ExternalLink
 } from 'lucide-react';
@@ -37,13 +35,13 @@ export const Hero: React.FC<HeroProps> = ({ bioData, onExploreWork }) => {
     <section className="relative min-h-screen pt-28 pb-16 flex flex-col justify-between overflow-hidden">
       
       {/* Background Ambience */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[650px] h-[650px] bg-gradient-to-tr from-emerald-600/15 via-cyan-600/10 to-transparent rounded-full blur-[130px] pointer-events-none -z-10" />
-      <div className="absolute top-20 right-10 w-72 h-72 bg-emerald-500/10 rounded-full blur-[100px] pointer-events-none -z-10" />
-      <div className="absolute bottom-10 left-10 w-80 h-80 bg-cyan-500/10 rounded-full blur-[120px] pointer-events-none -z-10" />
+      <div className="hidden md:block absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[650px] h-[650px] bg-gradient-to-tr from-emerald-500/15 via-cyan-500/10 to-transparent rounded-full blur-[130px] pointer-events-none -z-10" />
+      <div className="hidden md:block absolute top-20 right-10 w-72 h-72 bg-emerald-500/10 rounded-full blur-[100px] pointer-events-none -z-10" />
+      <div className="hidden md:block absolute bottom-10 left-10 w-80 h-80 bg-cyan-500/10 rounded-full blur-[120px] pointer-events-none -z-10" />
       
       {/* Subtle Grid Pattern */}
       <div 
-        className="absolute inset-0 opacity-[0.03] dark:opacity-[0.03] light:opacity-[0.02] pointer-events-none -z-10"
+        className="absolute inset-0 opacity-[0.04] dark:opacity-[0.03] pointer-events-none -z-10"
         style={{
           backgroundImage: `radial-gradient(circle at 1px 1px, currentColor 1px, transparent 0)`,
           backgroundSize: '36px 36px'
@@ -54,11 +52,11 @@ export const Hero: React.FC<HeroProps> = ({ bioData, onExploreWork }) => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
           
           {/* Left Column: Headlines & Presentation */}
-          <div className="lg:col-span-7 space-y-6 text-left">
+          <div className="lg:col-span-7 space-y-6 text-left bg-white/92 md:bg-white/78 dark:bg-transparent md:backdrop-blur-md dark:backdrop-blur-none rounded-3xl p-6 sm:p-8 dark:p-0 border border-white/80 dark:border-transparent shadow-xl shadow-sky-950/10 dark:shadow-none dark:drop-shadow-[0_2px_14px_rgba(0,0,0,0.75)]">
             
             {/* Status Pills */}
             <div className="flex flex-wrap items-center gap-2.5">
-              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 shadow-sm">
+              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/25 shadow-sm">
                 <span className="relative flex h-2 w-2">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
@@ -66,43 +64,43 @@ export const Hero: React.FC<HeroProps> = ({ bioData, onExploreWork }) => {
                 {bioData.statusText || "Available for Freelance & Fiverr Gigs"}
               </span>
 
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-mono text-gray-300 dark:text-gray-300 light:text-gray-600 bg-white/5 border border-white/10">
-                <MapPin size={13} className="text-emerald-400" />
+              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-mono text-slate-700 dark:text-gray-300 bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 shadow-sm dark:shadow-none">
+                <MapPin size={13} className="text-emerald-600 dark:text-emerald-400" />
                 <span>Naogaon, Rajshahi, BD</span>
               </span>
             </div>
 
             {/* Main Name & Title */}
             <div className="space-y-3">
-              <h1 className="text-4xl sm:text-6xl xl:text-7xl font-extrabold tracking-tight text-white dark:text-white light:text-gray-900 leading-[1.08]">
+              <h1 className="text-4xl sm:text-6xl xl:text-7xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.08]">
                 Hi, I'm <br className="hidden sm:block" />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400">
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-700 via-teal-700 to-emerald-800 dark:from-emerald-400 dark:via-teal-300 dark:to-cyan-400">
                   {bioData.displayName}
                 </span>
               </h1>
 
-              <p className="font-serif-instrument text-2xl sm:text-3xl lg:text-4xl italic text-gray-300 dark:text-gray-300 light:text-gray-700 font-normal">
+              <p className="font-serif-instrument text-2xl sm:text-3xl lg:text-4xl italic text-slate-700 dark:text-gray-300 font-normal">
                 Graphics Designer, Video Editor & AI Content Creator
               </p>
             </div>
 
             {/* Description */}
-            <p className="text-base sm:text-lg text-gray-300 dark:text-gray-300 light:text-gray-600 max-w-2xl leading-relaxed">
+            <p className="text-base sm:text-lg text-slate-600 dark:text-gray-300 max-w-2xl leading-relaxed">
               {bioData.headline || "Crafting high-converting visual branding, high-retention CapCut & Premiere Pro edits, and cutting-edge generative AI workflows for global creators and businesses."}
             </p>
 
             {/* Skill tags */}
             <div className="flex flex-wrap gap-2 pt-2">
-              <div className="flex items-center gap-1.5 text-xs font-mono bg-white/[0.04] border border-white/10 rounded-lg px-3 py-1.5 text-gray-300">
-                <Palette size={14} className="text-emerald-400" />
+              <div className="flex items-center gap-1.5 text-xs font-mono bg-white dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 rounded-lg px-3 py-1.5 text-slate-700 dark:text-gray-300 shadow-sm dark:shadow-none">
+                <Palette size={14} className="text-emerald-600 dark:text-emerald-400" />
                 <span>Canva & Photoshop</span>
               </div>
-              <div className="flex items-center gap-1.5 text-xs font-mono bg-white/[0.04] border border-white/10 rounded-lg px-3 py-1.5 text-gray-300">
-                <Video size={14} className="text-cyan-400" />
+              <div className="flex items-center gap-1.5 text-xs font-mono bg-white dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 rounded-lg px-3 py-1.5 text-slate-700 dark:text-gray-300 shadow-sm dark:shadow-none">
+                <Video size={14} className="text-cyan-600 dark:text-cyan-400" />
                 <span>CapCut & Premiere Pro</span>
               </div>
-              <div className="flex items-center gap-1.5 text-xs font-mono bg-white/[0.04] border border-white/10 rounded-lg px-3 py-1.5 text-gray-300">
-                <Cpu size={14} className="text-purple-400" />
+              <div className="flex items-center gap-1.5 text-xs font-mono bg-white dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 rounded-lg px-3 py-1.5 text-slate-700 dark:text-gray-300 shadow-sm dark:shadow-none">
+                <Cpu size={14} className="text-purple-600 dark:text-purple-400" />
                 <span>Midjourney & AI Workflows</span>
               </div>
             </div>
@@ -129,7 +127,7 @@ export const Hero: React.FC<HeroProps> = ({ bioData, onExploreWork }) => {
 
               <a
                 href="#contact"
-                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-gray-200 hover:text-white font-medium text-sm sm:text-base transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-full bg-white dark:bg-white/5 hover:bg-slate-100 dark:hover:bg-white/10 border border-slate-200 dark:border-white/10 text-slate-800 dark:text-gray-200 hover:text-slate-950 dark:hover:text-white font-medium text-sm sm:text-base shadow-sm dark:shadow-none transition-colors"
               >
                 <MessageSquare size={16} />
                 <span>Contact Me</span>
@@ -137,24 +135,24 @@ export const Hero: React.FC<HeroProps> = ({ bioData, onExploreWork }) => {
             </div>
 
             {/* Stats row */}
-            <div className="grid grid-cols-3 gap-4 pt-6 border-t border-white/10 dark:border-white/10 light:border-black/5 max-w-lg">
+            <div className="grid grid-cols-3 gap-4 pt-6 border-t border-slate-200 dark:border-white/10 max-w-lg">
               <div>
-                <span className="block text-2xl sm:text-3xl font-extrabold text-white dark:text-white light:text-gray-900 font-mono">
+                <span className="block text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white font-mono">
                   {bioData.experienceYears || "3+"}
                 </span>
-                <span className="text-xs text-gray-400 font-mono">Years Experience</span>
+                <span className="text-xs text-slate-500 dark:text-gray-400 font-mono">Years Experience</span>
               </div>
               <div>
-                <span className="block text-2xl sm:text-3xl font-extrabold text-emerald-400 font-mono">
+                <span className="block text-2xl sm:text-3xl font-extrabold text-emerald-600 dark:text-emerald-400 font-mono">
                   {bioData.projectsCompleted || "80+"}
                 </span>
-                <span className="text-xs text-gray-400 font-mono">Designs & Edits</span>
+                <span className="text-xs text-slate-500 dark:text-gray-400 font-mono">Designs & Edits</span>
               </div>
               <div>
-                <span className="block text-2xl sm:text-3xl font-extrabold text-cyan-400 font-mono">
+                <span className="block text-2xl sm:text-3xl font-extrabold text-cyan-600 dark:text-cyan-400 font-mono">
                   {bioData.happyClientsRate || "100%"}
                 </span>
-                <span className="text-xs text-gray-400 font-mono">Quality Rating</span>
+                <span className="text-xs text-slate-500 dark:text-gray-400 font-mono">Quality Rating</span>
               </div>
             </div>
 
@@ -162,19 +160,18 @@ export const Hero: React.FC<HeroProps> = ({ bioData, onExploreWork }) => {
 
           {/* Right Column: Towfik's Portrait & Floating Badges */}
           <div className="lg:col-span-5 flex justify-center relative">
-            <div className="relative w-full max-w-[360px] sm:max-w-[420px] aspect-[4/5] rounded-3xl p-2 bg-gradient-to-b from-white/15 via-white/5 to-white/0 border border-white/15 shadow-2xl backdrop-blur-sm group">
+            <div className="relative w-full max-w-[360px] sm:max-w-[420px] aspect-[4/5] rounded-3xl p-2 bg-gradient-to-b from-slate-200/80 via-white/70 to-slate-100/40 dark:from-white/15 dark:via-white/5 dark:to-white/0 border border-slate-200 dark:border-white/15 shadow-2xl md:backdrop-blur-sm group">
               
               {/* Outer decorative glow */}
-              <div className="absolute -inset-1 bg-gradient-to-r from-emerald-500/30 to-cyan-500/30 rounded-3xl blur-xl opacity-60 group-hover:opacity-80 transition duration-500 -z-10" />
+              <div className="hidden md:block absolute -inset-1 bg-gradient-to-r from-emerald-500/25 to-cyan-500/25 dark:from-emerald-500/30 dark:to-cyan-500/30 rounded-3xl blur-xl opacity-60 group-hover:opacity-80 transition duration-500 -z-10" />
 
               {/* Photo Container */}
-              <div className="w-full h-full rounded-[20px] overflow-hidden relative bg-[#121318]">
+              <div className="w-full h-full rounded-[20px] overflow-hidden relative bg-slate-200 dark:bg-[#121318]">
                 <img
                   src={bioData.profileImage || "/images/towfik.jpg"}
                   alt={bioData.fullName}
                   className="w-full h-full object-cover object-top filter contrast-[1.05] brightness-[1.02] transition-transform duration-700 group-hover:scale-105"
                   onError={(e) => {
-                    // Fallback if local image path has loading issue
                     const target = e.target as HTMLImageElement;
                     if (!target.src.includes('unsplash')) {
                       target.src = "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80";
@@ -186,7 +183,7 @@ export const Hero: React.FC<HeroProps> = ({ bioData, onExploreWork }) => {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/10 pointer-events-none" />
 
                 {/* Bottom card identity tag */}
-                <div className="absolute bottom-4 left-4 right-4 bg-[#080808]/85 backdrop-blur-md border border-white/15 rounded-2xl p-3.5 shadow-xl">
+                <div className="absolute bottom-4 left-4 right-4 bg-[#0a0e17]/92 md:bg-[#0c111d]/85 md:backdrop-blur-md border border-white/15 rounded-2xl p-3.5 shadow-xl">
                   <div className="flex items-center justify-between">
                     <div>
                       <p className="text-sm font-bold text-white leading-tight">
@@ -205,24 +202,24 @@ export const Hero: React.FC<HeroProps> = ({ bioData, onExploreWork }) => {
               </div>
 
               {/* Floating Badge 1: Top Right */}
-              <div className="absolute -top-4 -right-4 sm:-right-6 bg-[#0e1014]/90 backdrop-blur-md border border-white/15 rounded-2xl px-3.5 py-2.5 shadow-xl flex items-center gap-2.5 animate-bounce-slow">
-                <div className="w-8 h-8 rounded-lg bg-emerald-500/20 flex items-center justify-center text-emerald-400">
+              <div className="absolute -top-4 -right-4 sm:-right-6 bg-white/95 dark:bg-[#0c111d]/95 md:dark:bg-[#0c111d]/90 md:backdrop-blur-md border border-slate-200 dark:border-white/15 rounded-2xl px-3.5 py-2.5 shadow-xl flex items-center gap-2.5 animate-bounce-slow">
+                <div className="w-8 h-8 rounded-lg bg-emerald-500/15 dark:bg-emerald-500/20 flex items-center justify-center text-emerald-600 dark:text-emerald-400">
                   <Video size={16} />
                 </div>
                 <div>
-                  <span className="block text-xs font-bold text-white">CapCut & Premiere</span>
-                  <span className="block text-[10px] text-gray-400 font-mono">4K Short-Form Edit</span>
+                  <span className="block text-xs font-bold text-slate-900 dark:text-white">CapCut & Premiere</span>
+                  <span className="block text-[10px] text-slate-500 dark:text-gray-400 font-mono">4K Short-Form Edit</span>
                 </div>
               </div>
 
               {/* Floating Badge 2: Mid-Left */}
-              <div className="absolute bottom-28 -left-4 sm:-left-8 bg-[#0e1014]/90 backdrop-blur-md border border-white/15 rounded-2xl px-3.5 py-2.5 shadow-xl flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-lg bg-cyan-500/20 flex items-center justify-center text-cyan-400">
+              <div className="absolute bottom-28 -left-4 sm:-left-8 bg-white/95 dark:bg-[#0c111d]/95 md:dark:bg-[#0c111d]/90 md:backdrop-blur-md border border-slate-200 dark:border-white/15 rounded-2xl px-3.5 py-2.5 shadow-xl flex items-center gap-2.5">
+                <div className="w-8 h-8 rounded-lg bg-cyan-500/15 dark:bg-cyan-500/20 flex items-center justify-center text-cyan-600 dark:text-cyan-400">
                   <Palette size={16} />
                 </div>
                 <div>
-                  <span className="block text-xs font-bold text-white">Canva & Photoshop</span>
-                  <span className="block text-[10px] text-gray-400 font-mono">High CTR Visuals</span>
+                  <span className="block text-xs font-bold text-slate-900 dark:text-white">Canva & Photoshop</span>
+                  <span className="block text-[10px] text-slate-500 dark:text-gray-400 font-mono">High CTR Visuals</span>
                 </div>
               </div>
 
@@ -233,10 +230,10 @@ export const Hero: React.FC<HeroProps> = ({ bioData, onExploreWork }) => {
       </div>
 
       {/* Skills Marquee Ribbon */}
-      <div className="w-full mt-16 py-3.5 bg-white/[0.03] dark:bg-white/[0.03] light:bg-black/[0.02] border-y border-white/10 dark:border-white/10 light:border-black/5 overflow-hidden">
+      <div className="w-full mt-16 py-3.5 bg-white/92 md:bg-white/75 dark:bg-[#0a0e17]/90 md:dark:bg-[#0c111d]/70 md:backdrop-blur-md dark:backdrop-blur-none border-y border-white/70 dark:border-white/10 overflow-hidden">
         <div className="flex items-center gap-8 whitespace-nowrap animate-marquee">
           {marqueeItems.concat(marqueeItems).map((item, index) => (
-            <div key={index} className="flex items-center gap-8 text-xs font-mono font-semibold tracking-wider text-gray-400 hover:text-emerald-400 transition-colors">
+            <div key={index} className="flex items-center gap-8 text-xs font-mono font-semibold tracking-wider text-slate-700 dark:text-gray-400 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">
               <span>{item}</span>
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500/60" />
             </div>

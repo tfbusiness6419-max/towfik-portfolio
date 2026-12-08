@@ -4,10 +4,10 @@
 
 @layer base {
   :root {
-    --bg-color: #080808;
+    --bg-color: #0a0e17;
     --text-color: #f3f4f6;
-    --card-bg: #121212;
-    --card-border: rgba(255, 255, 255, 0.08);
+    --card-bg: #0f1623;
+    --card-border: rgba(255, 255, 255, 0.09);
     --accent-emerald: #10b981;
     --accent-fiverr: #1dbf73;
   }
@@ -16,7 +16,14 @@
     --bg-color: #f8fafc;
     --text-color: #0f172a;
     --card-bg: #ffffff;
-    --card-border: rgba(0, 0, 0, 0.08);
+    --card-border: rgba(15, 23, 42, 0.08);
+  }
+
+  html.dark {
+    --bg-color: #0a0e17;
+    --text-color: #f3f4f6;
+    --card-bg: #0f1623;
+    --card-border: rgba(255, 255, 255, 0.09);
   }
 
   body {
@@ -32,14 +39,17 @@
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #080808;
+  background: #0a0e17;
 }
-.light ::-webkit-scrollbar-track {
+html.light ::-webkit-scrollbar-track {
   background: #f1f5f9;
 }
 ::-webkit-scrollbar-thumb {
-  background: #27272a;
+  background: #1e293b;
   border-radius: 4px;
+}
+html.light ::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #1dbf73;
@@ -58,7 +68,7 @@ html.lenis, html.lenis body {
 .lenis.lenis-stopped {
   overflow: hidden;
 }
-.lenis.lenis-smooth iframe {
+.lenis.lenis-scrolling iframe {
   pointer-events: none;
 }
 
@@ -72,10 +82,10 @@ html.lenis, html.lenis body {
 
 /* Glassmorphism & Glows */
 .glass-panel {
-  background: rgba(18, 18, 18, 0.7);
+  background: rgba(12, 17, 29, 0.78);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.09);
 }
 
 .light .glass-panel {
@@ -100,8 +110,184 @@ html.lenis, html.lenis body {
   -webkit-text-fill-color: transparent;
 }
 
+html.light .text-gradient-emerald {
+  background: linear-gradient(135deg, #059669 0%, #0891b2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
 .text-gradient-gold {
   background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
+}
+
+/* Misty Dark Mountain Backdrop Motion (Dark Mode Hero) */
+@keyframes mountainMistDrift {
+  0%, 100% {
+    transform: translate3d(-18px, 0, 0) scale(1);
+    opacity: 0.75;
+  }
+  50% {
+    transform: translate3d(18px, -6px, 0) scale(1.03);
+    opacity: 0.95;
+  }
+}
+
+.mountain-mist-drift {
+  will-change: transform, opacity;
+  animation: mountainMistDrift 34s ease-in-out infinite;
+}
+
+/* Day / Light Mode Sky Cloud & Airplane Motion */
+@keyframes skyCloudDriftOne {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(80px, 12px, 0);
+  }
+}
+
+@keyframes skyCloudDriftTwo {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-90px, -10px, 0);
+  }
+}
+
+@keyframes skyPlaneFlyLtr {
+  0% {
+    transform: translate3d(0, 14px, 0);
+  }
+  50% {
+    transform: translate3d(60vw, -8px, 0);
+  }
+  100% {
+    transform: translate3d(125vw, -26px, 0);
+  }
+}
+
+@keyframes skyPlaneFlyRtl {
+  0% {
+    transform: translate3d(0, 12px, 0);
+  }
+  50% {
+    transform: translate3d(-60vw, -6px, 0);
+  }
+  100% {
+    transform: translate3d(-125vw, -22px, 0);
+  }
+}
+
+.sky-cloud-drift-1 {
+  will-change: transform;
+  animation: skyCloudDriftOne 48s ease-in-out infinite;
+}
+
+.sky-cloud-drift-2 {
+  will-change: transform;
+  animation: skyCloudDriftTwo 58s ease-in-out infinite;
+}
+
+@keyframes skyCloudDriftThree {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(64px, -10px, 0);
+  }
+}
+
+.sky-cloud-drift-3 {
+  will-change: transform;
+  animation: skyCloudDriftThree 66s ease-in-out infinite;
+}
+
+.sky-plane {
+  will-change: transform;
+}
+
+.sky-plane-ltr {
+  animation-name: skyPlaneFlyLtr;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.sky-plane-rtl {
+  animation-name: skyPlaneFlyRtl;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes skySmokeDissipate {
+  0%, 100% {
+    opacity: 0.85;
+    transform: translateY(-50%) scaleX(0.96);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-50%) scaleX(1.06);
+  }
+}
+
+@keyframes skySmokePuff {
+  0% {
+    opacity: 0.82;
+    transform: translate3d(0, -50%, 0) scale(0.82);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-34px, -50%, 0) scale(1.75);
+  }
+}
+
+.sky-wing-smoke,
+.sky-tail-smoke {
+  transform-origin: right center;
+  will-change: transform, opacity;
+  animation: skySmokeDissipate 4.2s ease-in-out infinite;
+}
+
+.sky-smoke-puff {
+  will-change: transform, opacity;
+  animation: skySmokePuff 2.6s ease-out infinite;
+}
+
+/* Mobile / Touch GPU Performance Optimizations (<768px or coarse pointer) */
+@media (max-width: 767px), (pointer: coarse) {
+  .mountain-mist-drift,
+  .sky-wing-smoke,
+  .sky-tail-smoke,
+  .sky-smoke-puff {
+    animation: none !important;
+    will-change: auto !important;
+  }
+
+  .sky-cloud-drift-1,
+  .sky-cloud-drift-2,
+  .sky-cloud-drift-3 {
+    animation-duration: 75s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mountain-mist-drift,
+  .sky-cloud-drift-1,
+  .sky-cloud-drift-2,
+  .sky-cloud-drift-3,
+  .sky-plane,
+  .sky-wing-smoke,
+  .sky-tail-smoke,
+  .sky-smoke-puff {
+    animation: none !important;
+  }
+  .sky-plane-ltr {
+    left: 22% !important;
+  }
+  .sky-plane-rtl {
+    right: 22% !important;
+  }
 }

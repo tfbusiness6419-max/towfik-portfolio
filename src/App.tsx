@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Lenis from 'lenis';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
@@ -9,20 +9,37 @@ import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { MediaModal } from './components/MediaModal';
 import { AdminModal } from './components/AdminModal';
+import { AmbientNeonBackground } from './components/AmbientNeonBackground';
+import { DaySkyBackground } from './components/DaySkyBackground';
 import { GigItem, BioData } from './types';
 import { INITIAL_BIO_DATA, INITIAL_GIGS } from './data/initialData';
 import { fetchBioData, fetchGigs, subscribeToAuth, subscribeToGigs, subscribeToBioData, AuthStateUser } from './lib/firebase';
 
 export default function App() {
-  const [darkMode, setDarkMode] = useState(true);
+  const [darkMode, setDarkMode] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return true;
+    const saved = localStorage.getItem('towfik_theme');
+    if (saved === 'light') return false;
+    if (saved === 'dark') return true;
+    return true;
+  });
   const [gigs, setGigs] = useState<GigItem[]>(INITIAL_GIGS);
   const [bioData, setBioData] = useState<BioData>(INITIAL_BIO_DATA);
   const [selectedGig, setSelectedGig] = useState<GigItem | null>(null);
   const [adminOpen, setAdminOpen] = useState(false);
   const [currentUser, setCurrentUser] = useState<AuthStateUser | null>(null);
+  const lenisRef = useRef<Lenis | null>(null);
 
-  // Initialize Lenis smooth scroll
+  // Initialize Lenis smooth scroll on desktop/fine-pointer devices only;
+  // mobile/touch devices use native hardware-accelerated touch scrolling for zero lag.
   useEffect(() => {
+    const isTouchOrSmallScreen =
+      window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 768;
+    if (isTouchOrSmallScreen) {
+      lenisRef.current = null;
+      return;
+    }
+
     const lenis = new Lenis({
       duration: 1.2,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
@@ -30,6 +47,7 @@ export default function App() {
       gestureOrientation: 'vertical',
       smoothWheel: true,
     });
+    lenisRef.current = lenis;
 
     function raf(time: number) {
       lenis.raf(time);
@@ -40,18 +58,38 @@ export default function App() {
     return () => {
       cancelAnimationFrame(reqId);
       lenis.destroy();
+      lenisRef.current = null;
     };
   }, []);
 
-  // Theme synchronization with document
+  // Pause Lenis background scroll whenever a modal is open
+  useEffect(() => {
+    const lenis = lenisRef.current;
+    if (!lenis) return;
+    if (selectedGig || adminOpen) {
+      lenis.stop();
+    } else {
+      lenis.start();
+    }
+  }, [selectedGig, adminOpen]);
+
+  // Theme synchronization with document (class + data-theme + localStorage)
   useEffect(() => {
     const root = document.documentElement;
+    const theme = darkMode ? 'dark' : 'light';
     if (darkMode) {
       root.classList.add('dark');
       root.classList.remove('light');
     } else {
       root.classList.remove('dark');
       root.classList.add('light');
+    }
+    root.setAttribute('data-theme', theme);
+    document.body.setAttribute('data-theme', theme);
+    try {
+      localStorage.setItem('towfik_theme', theme);
+    } catch {
+      // Ignore storage errors
     }
   }, [darkMode]);
 
@@ -105,8 +143,14 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#080808] dark:bg-[#080808] light:bg-[#f8fafc] text-white dark:text-white light:text-gray-900 transition-colors duration-300">
+    <div className="relative isolate min-h-screen bg-[#f8fafc] text-slate-900 dark:bg-[#0a0e17] dark:text-white transition-colors duration-300">
       
+      {/* Soft Daylight Sky & Airplanes Layer (visible only in Day/Light Mode) */}
+      <DaySkyBackground />
+
+      {/* Misty Midnight-Slate Mountain Hero Layer (visible only in Dark Mode) */}
+      <AmbientNeonBackground />
+
       {/* Navigation */}
       <Navbar
         bioData={bioData}
@@ -117,7 +161,7 @@ export default function App() {
       />
 
       {/* Main Content Sections */}
-      <main>
+      <main className="relative z-10">
         <Hero 
           bioData={bioData} 
           onExploreWork={handleExploreWork} 
@@ -142,11 +186,13 @@ export default function App() {
       </main>
 
       {/* Footer */}
-      <Footer
-        bioData={bioData}
-        onOpenAdmin={() => setAdminOpen(true)}
-        isAdminLoggedIn={Boolean(currentUser)}
-      />
+      <div className="relative z-10">
+        <Footer
+          bioData={bioData}
+          onOpenAdmin={() => setAdminOpen(true)}
+          isAdminLoggedIn={Boolean(currentUser)}
+        />
+      </div>
 
       {/* Detail / Playback Modal for Gigs */}
       <MediaModal

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
   X, 
   Lock, 
@@ -20,6 +20,7 @@ import {
   AlertTriangle
 } from 'lucide-react';
 import { BioData, GigItem } from '../types';
+import { getYouTubeThumbnailUrl } from '../lib/youtube';
 import { 
   loginAdmin, 
   registerAdmin,
@@ -88,11 +89,31 @@ export const AdminModal: React.FC<AdminModalProps> = ({
   const [seedMessage, setSeedMessage] = useState('');
 
   // Synchronize local editable form whenever parent bioData updates
-  React.useEffect(() => {
+  useEffect(() => {
     if (bioData) {
       setEditableBio({ ...bioData });
     }
   }, [bioData]);
+
+  // Lock background page scroll while AdminModal is open and close on Escape
+  useEffect(() => {
+    if (!isOpen) return;
+    const prevBodyOverflow = document.body.style.overflow;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    document.body.style.overflow = 'hidden';
+    document.documentElement.style.overflow = 'hidden';
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = prevBodyOverflow;
+      document.documentElement.style.overflow = prevHtmlOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 
@@ -124,7 +145,10 @@ export const AdminModal: React.FC<AdminModalProps> = ({
 
   const handleAddGig = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!newGig.title || !newGig.mediaUrl || !newGig.thumbnailUrl) {
+    const resolvedThumbnail =
+      newGig.thumbnailUrl?.trim() || getYouTubeThumbnailUrl(newGig.mediaUrl) || '';
+
+    if (!newGig.title || !newGig.mediaUrl || !resolvedThumbnail) {
       setGigMessage('Please provide Title, Media URL, and Thumbnail URL.');
       return;
     }
@@ -136,7 +160,7 @@ export const AdminModal: React.FC<AdminModalProps> = ({
       description: newGig.description || '',
       mediaType: newGig.mediaType || 'video',
       mediaUrl: newGig.mediaUrl || '',
-      thumbnailUrl: newGig.thumbnailUrl || '',
+      thumbnailUrl: resolvedThumbnail,
       fiverrUrl: newGig.fiverrUrl || 'https://www.fiverr.com',
       tags: tagsInput.split(',').map(t => t.trim()).filter(Boolean),
       toolsUsed: toolsInput.split(',').map(t => t.trim()).filter(Boolean),
@@ -234,18 +258,26 @@ export const AdminModal: React.FC<AdminModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-hidden"
+      data-lenis-prevent
+      onWheel={(e) => e.stopPropagation()}
+      onTouchMove={(e) => e.stopPropagation()}
+    >
       {/* Backdrop */}
       <div 
-        className="fixed inset-0 bg-black/85 backdrop-blur-md"
+        className="fixed inset-0 bg-black/92 md:bg-black/85 md:backdrop-blur-md"
         onClick={onClose}
       />
 
       {/* Modal Container */}
-      <div className="relative bg-[#0d0e12] border border-white/10 rounded-3xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl z-10 text-white overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+      <div
+        className="relative bg-[#0c111d] border border-white/10 rounded-3xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl z-10 text-white overflow-hidden animate-in fade-in zoom-in-95 duration-200"
+        onClick={(e) => e.stopPropagation()}
+      >
         
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-white/10 bg-white/[0.02]">
+        <div className="shrink-0 flex items-center justify-between px-6 py-4 border-b border-white/10 bg-white/[0.02]">
           <div className="flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
               <ShieldCheck size={18} />
@@ -289,7 +321,12 @@ export const AdminModal: React.FC<AdminModalProps> = ({
         </div>
 
         {/* Content Area */}
-        <div className="flex-1 overflow-y-auto p-6">
+        <div
+          className="flex-1 min-h-0 overflow-y-auto overscroll-contain scroll-smooth p-6"
+          data-lenis-prevent
+          onWheel={(e) => e.stopPropagation()}
+          onTouchMove={(e) => e.stopPropagation()}
+        >
           
           {/* If NOT logged in: Show Firebase Sign-In / Register Form */}
           {!currentUser ? (
@@ -477,7 +514,7 @@ export const AdminModal: React.FC<AdminModalProps> = ({
                         <select
                           value={newGig.category}
                           onChange={(e) => setNewGig({ ...newGig, category: e.target.value as any })}
-                          className="w-full px-3 py-2 rounded-xl bg-[#14151a] border border-white/10 text-xs text-white"
+                          className="w-full px-3 py-2 rounded-xl bg-[#131b2b] border border-white/10 text-xs text-white"
                         >
                           <option value="Graphics Design">Graphics Design</option>
                           <option value="Video Editing">Video Editing</option>
@@ -504,7 +541,7 @@ export const AdminModal: React.FC<AdminModalProps> = ({
                         <select
                           value={newGig.mediaType}
                           onChange={(e) => setNewGig({ ...newGig, mediaType: e.target.value as any })}
-                          className="w-full px-3 py-2 rounded-xl bg-[#14151a] border border-white/10 text-xs text-white"
+                          className="w-full px-3 py-2 rounded-xl bg-[#131b2b] border border-white/10 text-xs text-white"
                         >
                           <option value="video">Video (MP4 / YouTube)</option>
                           <option value="image">Image (High Res)</option>
@@ -518,7 +555,15 @@ export const AdminModal: React.FC<AdminModalProps> = ({
                           required
                           placeholder="Direct mp4 URL, YouTube URL, or Image link"
                           value={newGig.mediaUrl || ''}
-                          onChange={(e) => setNewGig({ ...newGig, mediaUrl: e.target.value })}
+                          onChange={(e) => {
+                            const val = e.target.value;
+                            const autoThumb = getYouTubeThumbnailUrl(val);
+                            setNewGig((prev) => ({
+                              ...prev,
+                              mediaUrl: val,
+                              thumbnailUrl: prev.thumbnailUrl?.trim() ? prev.thumbnailUrl : (autoThumb || prev.thumbnailUrl || '')
+                            }));
+                          }}
                           className="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-xs text-white font-mono"
                         />
                       </div>
@@ -589,7 +634,7 @@ export const AdminModal: React.FC<AdminModalProps> = ({
                         >
                           <div className="flex items-center gap-3 truncate">
                             <img
-                              src={g.thumbnailUrl || g.mediaUrl}
+                              src={g.thumbnailUrl || getYouTubeThumbnailUrl(g.mediaUrl) || g.mediaUrl}
                               alt={g.title}
                               className="w-12 h-10 object-cover rounded-lg bg-black shrink-0"
                             />
