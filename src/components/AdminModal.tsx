@@ -17,7 +17,8 @@ import {
   UserPlus,
   UploadCloud,
   Loader2,
-  AlertTriangle
+  AlertTriangle,
+  Pencil
 } from 'lucide-react';
 import { BioData, GigItem } from '../types';
 import { getYouTubeThumbnailUrl } from '../lib/youtube';
@@ -44,6 +45,7 @@ interface AdminModalProps {
   setGigs: React.Dispatch<React.SetStateAction<GigItem[]>>;
   bioData: BioData;
   setBioData: React.Dispatch<React.SetStateAction<BioData>>;
+  onEditGig?: (gig: GigItem) => void;
 }
 
 export const AdminModal: React.FC<AdminModalProps> = ({
@@ -55,6 +57,7 @@ export const AdminModal: React.FC<AdminModalProps> = ({
   setGigs,
   bioData,
   setBioData,
+  onEditGig,
 }) => {
   const [activeTab, setActiveTab] = useState<'gigs' | 'bio' | 'firebase'>('gigs');
   
@@ -648,13 +651,27 @@ export const AdminModal: React.FC<AdminModalProps> = ({
                             </div>
                           </div>
 
-                          <button
-                            onClick={() => handleDeleteGig(g.id)}
-                            className="p-2 rounded-xl bg-rose-500/10 text-rose-400 hover:bg-rose-500/20 transition-colors shrink-0 ml-2"
-                            title="Delete Gig"
-                          >
-                            <Trash2 size={15} />
-                          </button>
+                          <div className="flex items-center gap-2 shrink-0 ml-2">
+                            {onEditGig && (
+                              <button
+                                type="button"
+                                onClick={() => onEditGig(g)}
+                                className="p-2 rounded-xl bg-amber-500/10 text-amber-400 hover:bg-amber-500/20 transition-colors"
+                                title="Edit Gig"
+                              >
+                                <Pencil size={15} />
+                              </button>
+                            )}
+
+                            <button
+                              type="button"
+                              onClick={() => handleDeleteGig(g.id)}
+                              className="p-2 rounded-xl bg-rose-500/10 text-rose-400 hover:bg-rose-500/20 transition-colors"
+                              title="Delete Gig"
+                            >
+                              <Trash2 size={15} />
+                            </button>
+                          </div>
                         </div>
                       ))}
                     </div>

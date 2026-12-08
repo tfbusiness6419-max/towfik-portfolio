@@ -4,7 +4,8 @@ import {
   Play, 
   Image as ImageIcon, 
   ExternalLink, 
-  Eye
+  Eye,
+  Pencil
 } from 'lucide-react';
 import { GigItem, Category } from '../types';
 import { getYouTubeThumbnailUrl } from '../lib/youtube';
@@ -12,9 +13,16 @@ import { getYouTubeThumbnailUrl } from '../lib/youtube';
 interface ShowcaseSectionProps {
   gigs: GigItem[];
   onSelectGig: (gig: GigItem) => void;
+  isAdminLoggedIn?: boolean;
+  onEditGig?: (gig: GigItem) => void;
 }
 
-export const ShowcaseSection: React.FC<ShowcaseSectionProps> = ({ gigs, onSelectGig }) => {
+export const ShowcaseSection: React.FC<ShowcaseSectionProps> = ({
+  gigs,
+  onSelectGig,
+  isAdminLoggedIn = false,
+  onEditGig,
+}) => {
   const [activeCategory, setActiveCategory] = useState<Category>('All');
 
   const categories: Category[] = ['All', 'Graphics Design', 'Video Editing', 'AI Projects'];
@@ -144,7 +152,7 @@ export const ShowcaseSection: React.FC<ShowcaseSectionProps> = ({ gigs, onSelect
                   </div>
 
                   {/* Action Buttons */}
-                  <div className="pt-3 border-t border-slate-200 dark:border-white/10 flex items-center justify-between gap-3">
+                  <div className="pt-3 border-t border-slate-200 dark:border-white/10 flex items-center justify-between gap-2">
                     <button
                       onClick={() => onSelectGig(gig)}
                       className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:text-emerald-500 dark:hover:text-emerald-300 flex items-center gap-1 transition-colors"
@@ -153,15 +161,32 @@ export const ShowcaseSection: React.FC<ShowcaseSectionProps> = ({ gigs, onSelect
                       <Eye size={13} />
                     </button>
 
-                    <a
-                      href={gig.fiverrUrl || "https://www.fiverr.com"}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#1dbf73] hover:bg-[#19a463] text-white text-xs font-semibold shadow-sm transition-transform active:scale-95"
-                    >
-                      <span>Order on Fiverr</span>
-                      <ExternalLink size={12} />
-                    </a>
+                    <div className="flex items-center gap-2">
+                      {isAdminLoggedIn && onEditGig && (
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            onEditGig(gig);
+                          }}
+                          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-700 dark:text-amber-300 border border-amber-500/30 text-xs font-semibold transition-colors"
+                          title="Edit Gig"
+                        >
+                          <Pencil size={12} />
+                          <span>Edit</span>
+                        </button>
+                      )}
+
+                      <a
+                        href={gig.fiverrUrl || "https://www.fiverr.com"}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#1dbf73] hover:bg-[#19a463] text-white text-xs font-semibold shadow-sm transition-transform active:scale-95"
+                      >
+                        <span>Order on Fiverr</span>
+                        <ExternalLink size={12} />
+                      </a>
+                    </div>
                   </div>
 
                 </div>

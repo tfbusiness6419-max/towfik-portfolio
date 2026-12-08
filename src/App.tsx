@@ -9,11 +9,12 @@ import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { MediaModal } from './components/MediaModal';
 import { AdminModal } from './components/AdminModal';
+import { GigEditorModal } from './components/GigEditorModal';
 import { AmbientNeonBackground } from './components/AmbientNeonBackground';
 import { DaySkyBackground } from './components/DaySkyBackground';
 import { GigItem, BioData } from './types';
 import { INITIAL_BIO_DATA, INITIAL_GIGS } from './data/initialData';
-import { fetchBioData, fetchGigs, subscribeToAuth, subscribeToGigs, subscribeToBioData, AuthStateUser } from './lib/firebase';
+import { fetchBioData, fetchGigs, saveGig, deleteGig, subscribeToAuth, subscribeToGigs, subscribeToBioData, AuthStateUser } from './lib/firebase';
 
 export default function App() {
   const [darkMode, setDarkMode] = useState<boolean>(() => {
@@ -26,6 +27,7 @@ export default function App() {
   const [gigs, setGigs] = useState<GigItem[]>(INITIAL_GIGS);
   const [bioData, setBioData] = useState<BioData>(INITIAL_BIO_DATA);
   const [selectedGig, setSelectedGig] = useState<GigItem | null>(null);
+  const [editingGig, setEditingGig] = useState<GigItem | null>(null);
   const [adminOpen, setAdminOpen] = useState(false);
   const [currentUser, setCurrentUser] = useState<AuthStateUser | null>(null);
   const lenisRef = useRef<Lenis | null>(null);
@@ -66,12 +68,12 @@ export default function App() {
   useEffect(() => {
     const lenis = lenisRef.current;
     if (!lenis) return;
-    if (selectedGig || adminOpen) {
+    if (selectedGig || adminOpen || editingGig) {
       lenis.stop();
     } else {
       lenis.start();
     }
-  }, [selectedGig, adminOpen]);
+  }, [selectedGig, adminOpen, editingGig]);
 
   // Theme synchronization with document (class + data-theme + localStorage)
   useEffect(() => {
@@ -142,6 +144,22 @@ export default function App() {
     }
   };
 
+  const handleUpdateGig = async (updatedGig: GigItem) => {
+    const res = await saveGig(updatedGig);
+    setGigs((prev) =>
+      prev.map((item) => (item.id === updatedGig.id ? updatedGig : item))
+    );
+    setSelectedGig((prev) => (prev?.id === updatedGig.id ? updatedGig : prev));
+    return res;
+  };
+
+  const handleDeleteGigById = async (gigId: string) => {
+    const res = await deleteGig(gigId);
+    setGigs((prev) => prev.filter((item) => item.id !== gigId));
+    setSelectedGig((prev) => (prev?.id === gigId ? null : prev));
+    return res;
+  };
+
   return (
     <div className="relative isolate min-h-screen bg-[#f8fafc] text-slate-900 dark:bg-[#0a0e17] dark:text-white transition-colors duration-300">
       
@@ -170,6 +188,8 @@ export default function App() {
         <ShowcaseSection 
           gigs={gigs} 
           onSelectGig={(gig) => setSelectedGig(gig)} 
+          isAdminLoggedIn={Boolean(currentUser)}
+          onEditGig={(gig) => setEditingGig(gig)}
         />
         
         <ServicesSection 
@@ -210,6 +230,16 @@ export default function App() {
         setGigs={setGigs}
         bioData={bioData}
         setBioData={setBioData}
+        onEditGig={(gig) => setEditingGig(gig)}
+      />
+
+      {/* Edit Published Gig Modal */}
+      <GigEditorModal
+        gig={editingGig}
+        isDemoAdmin={Boolean(currentUser?.isDemo)}
+        onClose={() => setEditingGig(null)}
+        onSave={handleUpdateGig}
+        onDelete={handleDeleteGigById}
       />
 
     </div>
