@@ -25,7 +25,7 @@ export const ShowcaseSection: React.FC<ShowcaseSectionProps> = ({ gigs, onSelect
   }, [gigs, activeCategory]);
 
   return (
-    <section id="showcase" className="py-24 relative overflow-hidden bg-sky-950/[0.04] dark:bg-transparent transition-colors duration-300">
+    <section id="showcase" className="py-24 relative overflow-hidden bg-sky-950/[0.04] dark:bg-[#0a0e17]/35 transition-colors duration-300">
       
       {/* Background Glows */}
       <div className="hidden md:block absolute top-1/3 right-1/4 w-[500px] h-[500px] bg-emerald-500/10 rounded-full blur-[140px] pointer-events-none -z-10" />

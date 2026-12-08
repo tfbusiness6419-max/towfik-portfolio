@@ -122,23 +122,6 @@ html.light .text-gradient-emerald {
   -webkit-text-fill-color: transparent;
 }
 
-/* Misty Dark Mountain Backdrop Motion (Dark Mode Hero) */
-@keyframes mountainMistDrift {
-  0%, 100% {
-    transform: translate3d(-18px, 0, 0) scale(1);
-    opacity: 0.75;
-  }
-  50% {
-    transform: translate3d(18px, -6px, 0) scale(1.03);
-    opacity: 0.95;
-  }
-}
-
-.mountain-mist-drift {
-  will-change: transform, opacity;
-  animation: mountainMistDrift 34s ease-in-out infinite;
-}
-
 /* Day / Light Mode Sky Cloud & Airplane Motion */
 @keyframes skyCloudDriftOne {
   0%, 100% {
@@ -258,7 +241,6 @@ html.light .text-gradient-emerald {
 
 /* Mobile / Touch GPU Performance Optimizations (<768px or coarse pointer) */
 @media (max-width: 767px), (pointer: coarse) {
-  .mountain-mist-drift,
   .sky-wing-smoke,
   .sky-tail-smoke,
   .sky-smoke-puff {
@@ -274,7 +256,6 @@ html.light .text-gradient-emerald {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .mountain-mist-drift,
   .sky-cloud-drift-1,
   .sky-cloud-drift-2,
   .sky-cloud-drift-3,

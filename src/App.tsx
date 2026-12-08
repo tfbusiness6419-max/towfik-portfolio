@@ -148,7 +148,7 @@ export default function App() {
       {/* Soft Daylight Sky & Airplanes Layer (visible only in Day/Light Mode) */}
       <DaySkyBackground />
 
-      {/* Misty Midnight-Slate Mountain Hero Layer (visible only in Dark Mode) */}
+      {/* Real Milky Way Photo & Dark Scrim Layer (visible only in Dark Mode) */}
       <AmbientNeonBackground />
 
       {/* Navigation */}
