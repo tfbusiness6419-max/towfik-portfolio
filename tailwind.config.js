@@ -9,8 +9,8 @@ export default {
     extend: {
       colors: {
         dark: {
-          bg: '#080808',
-          card: '#121212',
+          bg: '#0a0e17',
+          card: '#0f1623',
           border: 'rgba(255, 255, 255, 0.08)',
           hover: 'rgba(255, 255, 255, 0.04)',
           text: '#f3f4f6',

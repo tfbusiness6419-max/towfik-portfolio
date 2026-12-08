@@ -25,7 +25,7 @@ export const ShowcaseSection: React.FC<ShowcaseSectionProps> = ({ gigs, onSelect
   }, [gigs, activeCategory]);
 
   return (
-    <section id="showcase" className="py-24 relative overflow-hidden bg-sky-950/[0.04] dark:bg-[#0a0e17]/35 transition-colors duration-300">
+    <section id="showcase" className="py-24 relative overflow-hidden bg-sky-950/[0.04] dark:bg-transparent transition-colors duration-300">
       
       {/* Background Glows */}
       <div className="hidden md:block absolute top-1/3 right-1/4 w-[500px] h-[500px] bg-emerald-500/10 rounded-full blur-[140px] pointer-events-none -z-10" />
@@ -35,7 +35,7 @@ export const ShowcaseSection: React.FC<ShowcaseSectionProps> = ({ gigs, onSelect
         
         {/* Section Heading */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-          <div className="space-y-3 max-w-2xl bg-white/92 md:bg-white/78 dark:bg-transparent md:backdrop-blur-md dark:backdrop-blur-none rounded-3xl p-6 sm:p-7 dark:p-0 border border-white/80 dark:border-transparent shadow-lg shadow-sky-950/5 dark:shadow-none">
+          <div className="space-y-3 max-w-2xl bg-white/92 md:bg-white/78 dark:bg-transparent md:backdrop-blur-md dark:backdrop-blur-none rounded-3xl p-6 sm:p-7 dark:p-0 border border-white/80 dark:border-transparent shadow-lg shadow-sky-950/5 dark:shadow-none dark:drop-shadow-[0_2px_12px_rgba(0,0,0,0.75)]">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/25">
               <Layers size={14} />
               <span>FREELANCING GIGS & SHOWCASE</span>
