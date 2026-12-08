@@ -166,7 +166,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ bioData }) => {
 
             {/* Social & Messaging Links Card */}
             <RevealOnScroll from="left" delay={140}>
-            <div className="bg-white dark:bg-[#0f1623] border border-slate-200 dark:border-white/10 rounded-2xl p-6 shadow-lg dark:shadow-xl space-y-3">
+            <div className="bg-white dark:bg-[#0f1623] border border-slate-200 dark:border-white/10 rounded-2xl p-6 shadow-lg dark:shadow-xl space-y-3 overflow-hidden">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-gray-400">
                   Social &amp; Direct Profiles
