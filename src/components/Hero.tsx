@@ -56,7 +56,7 @@ export const Hero: React.FC<HeroProps> = ({ bioData, onExploreWork }) => {
           <div className="lg:col-span-7 space-y-6 text-left bg-white/92 md:bg-white/78 dark:bg-transparent md:backdrop-blur-md dark:backdrop-blur-none rounded-3xl p-6 sm:p-8 dark:p-0 border border-white/80 dark:border-transparent shadow-xl shadow-sky-950/10 dark:shadow-none dark:drop-shadow-[0_2px_14px_rgba(0,0,0,0.75)]">
             
             {/* Status Pills */}
-            <RevealOnScroll immediate delay={0} yOffset={16}>
+            <RevealOnScroll immediate from="left" delay={0}>
               <div className="flex flex-wrap items-center gap-2.5">
                 <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/25 shadow-sm">
                   <span className="relative flex h-2 w-2">
@@ -74,7 +74,7 @@ export const Hero: React.FC<HeroProps> = ({ bioData, onExploreWork }) => {
             </RevealOnScroll>
 
             {/* Main Name & Title */}
-            <RevealOnScroll immediate delay={90} yOffset={22}>
+            <RevealOnScroll immediate from="left" delay={90}>
               <div className="space-y-3">
                 <h1 className="text-4xl sm:text-6xl xl:text-7xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.08]">
                   Hi, I'm <br className="hidden sm:block" />
@@ -90,14 +90,14 @@ export const Hero: React.FC<HeroProps> = ({ bioData, onExploreWork }) => {
             </RevealOnScroll>
 
             {/* Description */}
-            <RevealOnScroll immediate delay={170} yOffset={20}>
+            <RevealOnScroll immediate from="left" delay={170}>
               <p className="text-base sm:text-lg text-slate-600 dark:text-gray-300 max-w-2xl leading-relaxed">
                 {bioData.headline || "Crafting high-converting visual branding, high-retention CapCut & Premiere Pro edits, and cutting-edge generative AI workflows for global creators and businesses."}
               </p>
             </RevealOnScroll>
 
             {/* Skill tags */}
-            <RevealOnScroll immediate delay={240} yOffset={18}>
+            <RevealOnScroll immediate from="left" delay={240}>
               <div className="flex flex-wrap gap-2 pt-2">
                 <div className="flex items-center gap-1.5 text-xs font-mono bg-white dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 rounded-lg px-3 py-1.5 text-slate-700 dark:text-gray-300 shadow-sm dark:shadow-none">
                   <Palette size={14} className="text-emerald-600 dark:text-emerald-400" />
@@ -115,7 +115,7 @@ export const Hero: React.FC<HeroProps> = ({ bioData, onExploreWork }) => {
             </RevealOnScroll>
 
             {/* Call to Actions */}
-            <RevealOnScroll immediate delay={310} yOffset={18}>
+            <RevealOnScroll immediate from="left" delay={310}>
               <div className="flex flex-wrap items-center gap-3 pt-4">
                 <button
                   onClick={onExploreWork}
@@ -146,7 +146,7 @@ export const Hero: React.FC<HeroProps> = ({ bioData, onExploreWork }) => {
             </RevealOnScroll>
 
             {/* Stats row */}
-            <RevealOnScroll immediate delay={380} yOffset={18}>
+            <RevealOnScroll immediate from="left" delay={380}>
               <div className="grid grid-cols-3 gap-4 pt-6 border-t border-slate-200 dark:border-white/10 max-w-lg">
                 <div>
                   <span className="block text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white font-mono">
@@ -173,7 +173,7 @@ export const Hero: React.FC<HeroProps> = ({ bioData, onExploreWork }) => {
 
           {/* Right Column: Towfik's Portrait & Floating Badges */}
           <div className="lg:col-span-5 flex justify-center relative">
-            <RevealOnScroll immediate delay={180} yOffset={26} className="w-full max-w-[360px] sm:max-w-[420px]">
+            <RevealOnScroll immediate from="right" delay={140} className="w-full max-w-[360px] sm:max-w-[420px]">
               <div className="relative w-full aspect-[4/5] group">
 
                 {/* Photo Container */}
@@ -213,7 +213,7 @@ export const Hero: React.FC<HeroProps> = ({ bioData, onExploreWork }) => {
                 </div>
 
                 {/* Floating Badge 1: Top Right */}
-                <RevealOnScroll immediate delay={340} yOffset={16} className="absolute -top-4 -right-4 sm:-right-6 z-20">
+                <RevealOnScroll immediate from="right" distance={28} delay={340} className="absolute -top-4 -right-4 sm:-right-6 z-20">
                   <div className="bg-white/95 dark:bg-[#0c111d]/95 md:dark:bg-[#0c111d]/90 md:backdrop-blur-md border border-slate-200 dark:border-white/15 rounded-2xl px-3.5 py-2.5 shadow-xl flex items-center gap-2.5 animate-bounce-slow">
                     <div className="w-8 h-8 rounded-lg bg-emerald-500/15 dark:bg-emerald-500/20 flex items-center justify-center text-emerald-600 dark:text-emerald-400">
                       <Video size={16} />
@@ -226,7 +226,7 @@ export const Hero: React.FC<HeroProps> = ({ bioData, onExploreWork }) => {
                 </RevealOnScroll>
 
                 {/* Floating Badge 2: Mid-Left */}
-                <RevealOnScroll immediate delay={420} yOffset={16} className="absolute bottom-28 -left-4 sm:-left-8 z-20">
+                <RevealOnScroll immediate from="left" distance={28} delay={420} className="absolute bottom-28 -left-4 sm:-left-8 z-20">
                   <div className="bg-white/95 dark:bg-[#0c111d]/95 md:dark:bg-[#0c111d]/90 md:backdrop-blur-md border border-slate-200 dark:border-white/15 rounded-2xl px-3.5 py-2.5 shadow-xl flex items-center gap-2.5">
                     <div className="w-8 h-8 rounded-lg bg-cyan-500/15 dark:bg-cyan-500/20 flex items-center justify-center text-cyan-600 dark:text-cyan-400">
                       <Palette size={16} />
@@ -246,7 +246,7 @@ export const Hero: React.FC<HeroProps> = ({ bioData, onExploreWork }) => {
       </div>
 
       {/* Skills Marquee Ribbon */}
-      <RevealOnScroll delay={80} yOffset={16}>
+      <RevealOnScroll from="left" delay={80}>
         <div className="w-full mt-16 py-3.5 bg-white/92 md:bg-white/75 dark:bg-[#0a0e17]/90 md:dark:bg-[#0c111d]/70 md:backdrop-blur-md dark:backdrop-blur-none border-y border-white/70 dark:border-white/10 overflow-hidden">
         <div className="flex items-center gap-8 whitespace-nowrap animate-marquee">
           {marqueeItems.concat(marqueeItems).map((item, index) => (

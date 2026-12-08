@@ -24,7 +24,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ bioData }) => 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Heading */}
-        <RevealOnScroll delay={0}>
+        <RevealOnScroll from="right" delay={0}>
           <div className="text-center max-w-3xl mx-auto mb-16 space-y-3 bg-white/92 md:bg-white/78 dark:bg-transparent md:backdrop-blur-md dark:backdrop-blur-none rounded-3xl px-6 py-6 sm:px-10 sm:py-7 dark:p-0 border border-white/80 dark:border-transparent shadow-lg shadow-sky-950/5 dark:shadow-none dark:drop-shadow-[0_2px_12px_rgba(0,0,0,0.75)]">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/25">
               <Zap size={14} />
@@ -42,7 +42,12 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ bioData }) => 
         {/* Packages Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {bioData.services.map((service, idx) => (
-            <RevealOnScroll key={service.id} delay={idx * 85} className="h-full">
+            <RevealOnScroll
+              key={service.id}
+              from={idx % 2 === 0 ? 'left' : 'right'}
+              delay={idx * 90}
+              className="h-full"
+            >
             <div
               className={`relative h-full bg-white dark:bg-[#0f1623] border rounded-3xl p-6 sm:p-7 flex flex-col justify-between shadow-lg dark:shadow-xl transition-all duration-300 hover:-translate-y-1 ${
                 idx === 0 
@@ -115,7 +120,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ bioData }) => 
         </div>
 
         {/* Custom Order Callout */}
-        <RevealOnScroll delay={160}>
+        <RevealOnScroll from="left" delay={160}>
           <div className="mt-12 bg-gradient-to-r from-emerald-50 via-white to-cyan-50 dark:from-emerald-950/40 dark:via-[#0f1623] dark:to-cyan-950/40 border border-emerald-200 dark:border-emerald-500/20 rounded-3xl p-8 sm:p-10 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-md dark:shadow-none">
             <div className="space-y-2 text-center sm:text-left">
               <h3 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">

@@ -26,11 +26,15 @@
     --card-border: rgba(255, 255, 255, 0.09);
   }
 
+  html,
+  body {
+    overflow-x: hidden;
+  }
+
   body {
     background-color: var(--bg-color);
     color: var(--text-color);
     font-family: 'Geist', system-ui, -apple-system, sans-serif;
-    overflow-x: hidden;
   }
 }
 

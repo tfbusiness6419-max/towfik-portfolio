@@ -44,7 +44,7 @@ export const ShowcaseSection: React.FC<ShowcaseSectionProps> = ({
         
         {/* Section Heading */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-          <RevealOnScroll className="max-w-2xl" delay={0}>
+          <RevealOnScroll from="left" className="max-w-2xl" delay={0}>
             <div className="space-y-3 bg-white/92 md:bg-white/78 dark:bg-transparent md:backdrop-blur-md dark:backdrop-blur-none rounded-3xl p-6 sm:p-7 dark:p-0 border border-white/80 dark:border-transparent shadow-lg shadow-sky-950/5 dark:shadow-none dark:drop-shadow-[0_2px_12px_rgba(0,0,0,0.75)]">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/25">
                 <Layers size={14} />
@@ -60,7 +60,7 @@ export const ShowcaseSection: React.FC<ShowcaseSectionProps> = ({
           </RevealOnScroll>
 
           {/* Filter Pills */}
-          <RevealOnScroll delay={100}>
+          <RevealOnScroll from="right" delay={100}>
             <div className="flex flex-wrap items-center gap-2 bg-white dark:bg-white/[0.03] p-1.5 rounded-2xl border border-slate-200 dark:border-white/10 shadow-sm dark:shadow-none">
               {categories.map((cat) => (
                 <button
@@ -87,7 +87,8 @@ export const ShowcaseSection: React.FC<ShowcaseSectionProps> = ({
             return (
               <RevealOnScroll
                 key={gig.id}
-                delay={Math.min(idx, 5) * 75}
+                from={idx % 2 === 0 ? 'left' : 'right'}
+                delay={Math.min(idx, 5) * 80}
                 className="h-full"
               >
               <div

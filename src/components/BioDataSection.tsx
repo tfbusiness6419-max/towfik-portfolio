@@ -47,7 +47,7 @@ export const BioDataSection: React.FC<BioDataSectionProps> = ({ bioData }) => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <RevealOnScroll delay={0}>
+        <RevealOnScroll from="left" delay={0}>
           <div className="text-center max-w-3xl mx-auto mb-14 space-y-3 bg-white/92 md:bg-white/78 dark:bg-transparent md:backdrop-blur-md dark:backdrop-blur-none rounded-3xl px-6 py-6 sm:px-10 sm:py-7 dark:p-0 border border-white/80 dark:border-transparent shadow-lg shadow-sky-950/5 dark:shadow-none dark:drop-shadow-[0_2px_12px_rgba(0,0,0,0.75)]">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/25">
               <User size={14} />
@@ -63,7 +63,7 @@ export const BioDataSection: React.FC<BioDataSectionProps> = ({ bioData }) => {
         </RevealOnScroll>
 
         {/* Tab Selection */}
-        <RevealOnScroll delay={80}>
+        <RevealOnScroll from="right" delay={80}>
           <div className="flex flex-wrap items-center justify-center gap-2 mb-10">
             {[
               { id: 'overview', label: 'Personal & Bio Details', icon: User },
@@ -96,7 +96,7 @@ export const BioDataSection: React.FC<BioDataSectionProps> = ({ bioData }) => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             
             {/* Left Card: Summary & Career Objective */}
-            <RevealOnScroll delay={40} className="lg:col-span-7">
+            <RevealOnScroll from="left" delay={40} className="lg:col-span-7">
             <div className="bg-white dark:bg-[#0f1623] border border-slate-200 dark:border-white/10 rounded-3xl p-6 sm:p-8 space-y-6 shadow-lg dark:shadow-xl">
               <div className="space-y-3">
                 <span className="text-xs font-mono uppercase tracking-wider text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
@@ -142,7 +142,7 @@ export const BioDataSection: React.FC<BioDataSectionProps> = ({ bioData }) => {
             </RevealOnScroll>
 
             {/* Right Card: Structured Personal Bio Table */}
-            <RevealOnScroll delay={120} className="lg:col-span-5">
+            <RevealOnScroll from="right" delay={120} className="lg:col-span-5">
             <div className="bg-white dark:bg-[#0f1623] border border-slate-200 dark:border-white/10 rounded-3xl p-6 sm:p-8 space-y-6 shadow-lg dark:shadow-xl">
               <h3 className="text-lg font-bold text-slate-900 dark:text-white border-b border-slate-200 dark:border-white/10 pb-4">
                 Structured Bio-Data
@@ -215,7 +215,12 @@ export const BioDataSection: React.FC<BioDataSectionProps> = ({ bioData }) => {
               const icons = [Palette, Video, Cpu];
               const Icon = icons[idx % icons.length];
               return (
-                <RevealOnScroll key={skillGroup.category} delay={idx * 85} className="h-full">
+                <RevealOnScroll
+                  key={skillGroup.category}
+                  from={idx % 2 === 0 ? 'left' : 'right'}
+                  delay={idx * 90}
+                  className="h-full"
+                >
                 <div 
                   className="h-full bg-white dark:bg-[#0f1623] border border-slate-200 dark:border-white/10 rounded-3xl p-6 sm:p-7 space-y-6 shadow-lg dark:shadow-xl hover:border-emerald-500/40 dark:hover:border-emerald-500/30 transition-all duration-300"
                 >
@@ -263,7 +268,7 @@ export const BioDataSection: React.FC<BioDataSectionProps> = ({ bioData }) => {
 
         {/* Tab Content 3: Academic & Qualifications */}
         {activeTab === 'education' && (
-          <RevealOnScroll delay={40}>
+          <RevealOnScroll from="left" delay={40}>
           <div className="max-w-4xl mx-auto bg-white dark:bg-[#0f1623] border border-slate-200 dark:border-white/10 rounded-3xl p-6 sm:p-10 shadow-lg dark:shadow-xl space-y-8">
             <div className="flex items-center gap-3 border-b border-slate-200 dark:border-white/10 pb-4">
               <GraduationCap className="text-emerald-600 dark:text-emerald-400" size={28} />
@@ -279,7 +284,11 @@ export const BioDataSection: React.FC<BioDataSectionProps> = ({ bioData }) => {
 
             <div className="relative border-l-2 border-emerald-500/30 pl-6 sm:pl-8 space-y-8 ml-2 sm:ml-4">
               {bioData.education.map((edu, idx) => (
-                <RevealOnScroll key={idx} delay={idx * 75}>
+                <RevealOnScroll
+                  key={idx}
+                  from={idx % 2 === 0 ? 'left' : 'right'}
+                  delay={idx * 80}
+                >
                 <div className="relative group">
                   {/* Timeline Dot */}
                   <div className="absolute -left-[31px] sm:-left-[39px] top-1.5 w-4 h-4 rounded-full bg-[#f8fafc] dark:bg-[#0a0e17] border-2 border-emerald-500 dark:border-emerald-400 group-hover:scale-125 transition-transform" />
@@ -309,7 +318,10 @@ export const BioDataSection: React.FC<BioDataSectionProps> = ({ bioData }) => {
               ))}
 
               {/* Specialization / Practical Training Item */}
-              <RevealOnScroll delay={bioData.education.length * 75}>
+              <RevealOnScroll
+                from={bioData.education.length % 2 === 0 ? 'left' : 'right'}
+                delay={bioData.education.length * 80}
+              >
               <div className="relative group">
                 <div className="absolute -left-[31px] sm:-left-[39px] top-1.5 w-4 h-4 rounded-full bg-[#f8fafc] dark:bg-[#0a0e17] border-2 border-cyan-500 dark:border-cyan-400 group-hover:scale-125 transition-transform" />
                 <div className="space-y-1.5 bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/5 rounded-2xl p-5 hover:border-slate-300 dark:hover:border-white/10 transition-colors">
@@ -342,7 +354,7 @@ export const BioDataSection: React.FC<BioDataSectionProps> = ({ bioData }) => {
 
         {/* Tab Content 4: Software & Tools Stack */}
         {activeTab === 'tools' && (
-          <RevealOnScroll delay={40}>
+          <RevealOnScroll from="right" delay={40}>
           <div className="max-w-4xl mx-auto bg-white dark:bg-[#0f1623] border border-slate-200 dark:border-white/10 rounded-3xl p-6 sm:p-10 shadow-lg dark:shadow-xl space-y-8">
             <div className="text-center space-y-2">
               <h3 className="text-2xl font-bold text-slate-900 dark:text-white">
@@ -355,7 +367,12 @@ export const BioDataSection: React.FC<BioDataSectionProps> = ({ bioData }) => {
 
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 pt-4">
               {bioData.tools.map((tool, idx) => (
-                <RevealOnScroll key={tool} delay={Math.min(idx, 9) * 45}>
+                <RevealOnScroll
+                  key={tool}
+                  from={idx % 2 === 0 ? 'left' : 'right'}
+                  distance={28}
+                  delay={Math.min(idx, 9) * 50}
+                >
                 <div 
                   className="flex flex-col items-center justify-center p-5 rounded-2xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200 dark:border-white/10 hover:border-emerald-500/40 hover:bg-slate-100 dark:hover:bg-white/[0.06] transition-all duration-200 group text-center"
                 >

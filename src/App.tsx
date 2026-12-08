@@ -161,7 +161,7 @@ export default function App() {
   };
 
   return (
-    <div className="relative isolate min-h-screen bg-[#f8fafc] text-slate-900 dark:bg-[#0a0e17] dark:text-white transition-colors duration-300">
+    <div className="relative isolate min-h-screen overflow-x-hidden bg-[#f8fafc] text-slate-900 dark:bg-[#0a0e17] dark:text-white transition-colors duration-300">
       
       {/* Soft Daylight Sky & Airplanes Layer (visible only in Day/Light Mode) */}
       <DaySkyBackground />

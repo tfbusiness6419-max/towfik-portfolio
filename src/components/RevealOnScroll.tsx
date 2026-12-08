@@ -3,9 +3,10 @@ import React, { useEffect, useRef, useState } from 'react';
 interface RevealOnScrollProps {
   children: React.ReactNode;
   className?: string;
+  from?: 'left' | 'right';
+  distance?: number;
   delay?: number;
   duration?: number;
-  yOffset?: number;
   immediate?: boolean;
 }
 
@@ -15,16 +16,17 @@ const prefersReducedMotion = (): boolean => {
 };
 
 /**
- * Lightweight GPU-composited entrance animation wrapper using IntersectionObserver.
- * Animates only `opacity` and `transform: translate3d(...)`, triggers once, and
- * respects `prefers-reduced-motion`.
+ * Lightweight GPU-composited horizontal scroll-reveal wrapper using IntersectionObserver.
+ * Slides elements in from the left (`translate3d(-distance, 0, 0)`) or right
+ * (`translate3d(distance, 0, 0)`), triggers once, and respects `prefers-reduced-motion`.
  */
 export const RevealOnScroll: React.FC<RevealOnScrollProps> = ({
   children,
   className = '',
+  from = 'left',
+  distance = 44,
   delay = 0,
-  duration = 600,
-  yOffset = 24,
+  duration = 650,
   immediate = false,
 }) => {
   const ref = useRef<HTMLDivElement | null>(null);
@@ -82,13 +84,15 @@ export const RevealOnScroll: React.FC<RevealOnScrollProps> = ({
     };
   }, [immediate, isVisible]);
 
+  const initialX = from === 'left' ? -Math.abs(distance) : Math.abs(distance);
+
   return (
     <div
       ref={ref}
       className={`reveal-on-scroll ${className}`}
       style={{
         opacity: isVisible ? 1 : 0,
-        transform: isVisible ? 'translate3d(0, 0, 0)' : `translate3d(0, ${yOffset}px, 0)`,
+        transform: isVisible ? 'translate3d(0, 0, 0)' : `translate3d(${initialX}px, 0, 0)`,
         transitionProperty: 'opacity, transform',
         transitionDuration: `${duration}ms`,
         transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)',
