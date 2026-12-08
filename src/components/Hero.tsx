@@ -160,13 +160,10 @@ export const Hero: React.FC<HeroProps> = ({ bioData, onExploreWork }) => {
 
           {/* Right Column: Towfik's Portrait & Floating Badges */}
           <div className="lg:col-span-5 flex justify-center relative">
-            <div className="relative w-full max-w-[360px] sm:max-w-[420px] aspect-[4/5] rounded-3xl p-2 bg-gradient-to-b from-slate-200/80 via-white/70 to-slate-100/40 dark:from-white/15 dark:via-white/5 dark:to-white/0 border border-slate-200 dark:border-white/15 shadow-2xl md:backdrop-blur-sm group">
-              
-              {/* Outer decorative glow */}
-              <div className="hidden md:block absolute -inset-1 bg-gradient-to-r from-emerald-500/25 to-cyan-500/25 dark:from-emerald-500/30 dark:to-cyan-500/30 rounded-3xl blur-xl opacity-60 group-hover:opacity-80 transition duration-500 -z-10" />
+            <div className="relative w-full max-w-[360px] sm:max-w-[420px] aspect-[4/5] group">
 
               {/* Photo Container */}
-              <div className="w-full h-full rounded-[20px] overflow-hidden relative bg-slate-200 dark:bg-[#121318]">
+              <div className="w-full h-full rounded-3xl overflow-hidden relative shadow-2xl">
                 <img
                   src={bioData.profileImage || "/images/towfik.jpg"}
                   alt={bioData.fullName}
