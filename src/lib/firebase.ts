@@ -23,6 +23,7 @@ import {
 } from 'firebase/firestore';
 import { BioData, GigItem } from '../types';
 import { INITIAL_BIO_DATA, INITIAL_GIGS } from '../data/initialData';
+import { DEFAULT_SOCIAL_LINKS, normalizeSocialUrl, normalizeWhatsAppUrl } from './socialLinks';
 
 // Firebase configuration with provided credentials
 export const firebaseConfig = {
@@ -424,7 +425,10 @@ export const saveBioData = async (bio: BioData): Promise<{ firestoreSynced: bool
     location: bio.location || INITIAL_BIO_DATA.location,
     email: bio.email || INITIAL_BIO_DATA.email,
     phone: bio.phone || INITIAL_BIO_DATA.phone,
-    whatsapp: bio.whatsapp || INITIAL_BIO_DATA.whatsapp,
+    whatsapp: normalizeWhatsAppUrl(bio.whatsapp, DEFAULT_SOCIAL_LINKS.whatsapp),
+    linkedinUrl: normalizeSocialUrl(bio.linkedinUrl, DEFAULT_SOCIAL_LINKS.linkedinUrl),
+    facebookUrl: normalizeSocialUrl(bio.facebookUrl, DEFAULT_SOCIAL_LINKS.facebookUrl),
+    instagramUrl: normalizeSocialUrl(bio.instagramUrl, DEFAULT_SOCIAL_LINKS.instagramUrl),
     fiverrUrl: bio.fiverrUrl || INITIAL_BIO_DATA.fiverrUrl,
     profileImage: bio.profileImage || INITIAL_BIO_DATA.profileImage,
     statusText: bio.statusText || INITIAL_BIO_DATA.statusText,

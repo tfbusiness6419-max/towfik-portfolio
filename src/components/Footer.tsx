@@ -7,6 +7,7 @@ import {
   ShieldCheck
 } from 'lucide-react';
 import { BioData } from '../types';
+import { resolveSocialLinks } from '../lib/socialLinks';
 
 interface FooterProps {
   bioData: BioData;
@@ -105,7 +106,7 @@ export const Footer: React.FC<FooterProps> = ({ bioData, onOpenAdmin, isAdminLog
               </a>
 
               <a
-                href={bioData.whatsapp || "https://wa.me/8801303686239"}
+                href={resolveSocialLinks(bioData).whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-between p-2.5 rounded-xl bg-white dark:bg-white/[0.03] hover:bg-slate-50 dark:hover:bg-white/[0.07] border border-slate-200 dark:border-white/5 text-xs text-slate-700 dark:text-gray-300 transition-colors group"

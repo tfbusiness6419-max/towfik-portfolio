@@ -18,10 +18,12 @@ import {
   UploadCloud,
   Loader2,
   AlertTriangle,
-  Pencil
+  Pencil,
+  Share2
 } from 'lucide-react';
 import { BioData, GigItem } from '../types';
 import { getYouTubeThumbnailUrl } from '../lib/youtube';
+import { DEFAULT_SOCIAL_LINKS, normalizeWhatsAppUrl, resolveSocialLinks } from '../lib/socialLinks';
 import { 
   loginAdmin, 
   registerAdmin,
@@ -59,7 +61,7 @@ export const AdminModal: React.FC<AdminModalProps> = ({
   setBioData,
   onEditGig,
 }) => {
-  const [activeTab, setActiveTab] = useState<'gigs' | 'bio' | 'firebase'>('gigs');
+  const [activeTab, setActiveTab] = useState<'gigs' | 'bio' | 'social' | 'firebase'>('gigs');
   
   // Auth state
   const [authMode, setAuthMode] = useState<'signin' | 'register'>('signin');
@@ -210,12 +212,21 @@ export const AdminModal: React.FC<AdminModalProps> = ({
     setBioSaving(true);
     setBioStatus(null);
     try {
-      const res = await saveBioData(editableBio);
-      setBioData(editableBio);
+      const normalized = resolveSocialLinks(editableBio);
+      const updatedBio: BioData = {
+        ...editableBio,
+        linkedinUrl: normalized.linkedinUrl,
+        facebookUrl: normalized.facebookUrl,
+        instagramUrl: normalized.instagramUrl,
+        whatsapp: normalized.whatsappUrl,
+      };
+      const res = await saveBioData(updatedBio);
+      setBioData(updatedBio);
+      setEditableBio(updatedBio);
       if (res.firestoreSynced) {
         setBioStatus({
           type: 'success',
-          message: 'Bio-data saved and synchronized to Cloud Firestore (settings/biodata) in real time!'
+          message: 'Saved and synchronized to Cloud Firestore (settings/biodata) in real time!'
         });
       } else {
         setBioStatus({
@@ -461,6 +472,18 @@ export const AdminModal: React.FC<AdminModalProps> = ({
                 >
                   <User size={15} />
                   <span>Update Bio-Data & Details</span>
+                </button>
+
+                <button
+                  onClick={() => setActiveTab('social')}
+                  className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
+                    activeTab === 'social' 
+                      ? 'bg-emerald-500 text-white shadow-md' 
+                      : 'bg-white/5 text-gray-400 hover:text-white'
+                  }`}
+                >
+                  <Share2 size={15} />
+                  <span>Social &amp; Contact Links</span>
                 </button>
 
                 <button
@@ -915,7 +938,116 @@ export const AdminModal: React.FC<AdminModalProps> = ({
                 </form>
               )}
 
-              {/* TAB 3: FIREBASE & REAL-TIME SYNC */}
+              {/* TAB 3: SOCIAL & CONTACT LINKS */}
+              {activeTab === 'social' && (
+                <form onSubmit={handleSaveBio} className="space-y-5">
+                  <div className="bg-white/[0.02] border border-white/10 rounded-2xl p-5 sm:p-6 space-y-5">
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3.5">
+                      <div>
+                        <h4 className="text-sm font-bold text-white flex items-center gap-2">
+                          <Share2 size={16} className="text-emerald-400" />
+                          <span>Social &amp; Contact Links</span>
+                        </h4>
+                        <p className="text-xs text-gray-400 mt-1">
+                          Edit the four clickable icons displayed in your Contact section. Changes persist in Cloud Firestore.
+                        </p>
+                      </div>
+                      <span className="text-[11px] font-mono text-emerald-400 flex items-center gap-1">
+                        <UploadCloud size={12} />
+                        <span>Synced to settings/biodata</span>
+                      </span>
+                    </div>
+
+                    {bioStatus && (
+                      <div className={`p-3 rounded-xl text-xs flex items-center gap-2.5 border ${
+                        bioStatus.type === 'success'
+                          ? 'bg-emerald-500/15 border-emerald-500/30 text-emerald-300'
+                          : bioStatus.type === 'warning'
+                          ? 'bg-amber-500/15 border-amber-500/30 text-amber-300'
+                          : 'bg-rose-500/15 border-rose-500/30 text-rose-300'
+                      }`}>
+                        {bioStatus.type === 'success' ? (
+                          <CheckCircle2 size={15} className="text-emerald-400 shrink-0" />
+                        ) : (
+                          <AlertTriangle size={15} className={bioStatus.type === 'warning' ? 'text-amber-400 shrink-0' : 'text-rose-400 shrink-0'} />
+                        )}
+                        <span>{bioStatus.message}</span>
+                      </div>
+                    )}
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div className="space-y-1.5">
+                        <label className="text-xs font-mono text-gray-300">LinkedIn Profile URL</label>
+                        <input
+                          type="text"
+                          placeholder={DEFAULT_SOCIAL_LINKS.linkedinUrl}
+                          value={editableBio.linkedinUrl || ''}
+                          onChange={(e) => setEditableBio({ ...editableBio, linkedinUrl: e.target.value })}
+                          className="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-white font-mono focus:border-emerald-500 focus:outline-none"
+                        />
+                      </div>
+
+                      <div className="space-y-1.5">
+                        <label className="text-xs font-mono text-gray-300">Facebook Profile URL</label>
+                        <input
+                          type="text"
+                          placeholder={DEFAULT_SOCIAL_LINKS.facebookUrl}
+                          value={editableBio.facebookUrl || ''}
+                          onChange={(e) => setEditableBio({ ...editableBio, facebookUrl: e.target.value })}
+                          className="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-white font-mono focus:border-emerald-500 focus:outline-none"
+                        />
+                      </div>
+
+                      <div className="space-y-1.5">
+                        <label className="text-xs font-mono text-gray-300">Instagram Profile URL</label>
+                        <input
+                          type="text"
+                          placeholder={DEFAULT_SOCIAL_LINKS.instagramUrl}
+                          value={editableBio.instagramUrl || ''}
+                          onChange={(e) => setEditableBio({ ...editableBio, instagramUrl: e.target.value })}
+                          className="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-white font-mono focus:border-emerald-500 focus:outline-none"
+                        />
+                      </div>
+
+                      <div className="space-y-1.5">
+                        <label className="text-xs font-mono text-gray-300">WhatsApp Link / Number</label>
+                        <input
+                          type="text"
+                          placeholder="01XXXXXXXXX, +8801XXXXXXXXX, or https://wa.me/..."
+                          value={editableBio.whatsapp || ''}
+                          onChange={(e) => setEditableBio({ ...editableBio, whatsapp: e.target.value })}
+                          className="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-white font-mono focus:border-emerald-500 focus:outline-none"
+                        />
+                        <p className="text-[11px] font-mono text-emerald-400/90 truncate">
+                          Resolved link: {normalizeWhatsAppUrl(editableBio.whatsapp)}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="pt-3 border-t border-white/10 flex items-center justify-end">
+                      <button
+                        type="submit"
+                        disabled={bioSaving}
+                        className="w-full sm:w-auto px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 disabled:opacity-50 text-white font-semibold text-xs flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/25 transition-all cursor-pointer"
+                      >
+                        {bioSaving ? (
+                          <>
+                            <Loader2 size={15} className="animate-spin" />
+                            <span>Saving Links...</span>
+                          </>
+                        ) : (
+                          <>
+                            <Save size={15} />
+                            <span>Save Social &amp; Contact Links</span>
+                          </>
+                        )}
+                      </button>
+                    </div>
+                  </div>
+                </form>
+              )}
+
+              {/* TAB 4: FIREBASE & REAL-TIME SYNC */}
               {activeTab === 'firebase' && (
                 <div className="space-y-6">
                   {seedMessage && (
