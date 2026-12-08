@@ -168,7 +168,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ bioData }) => {
                 </span>
               </div>
 
-              <div className="grid grid-cols-4 gap-2.5">
+              <div className="grid grid-cols-4 gap-2 sm:gap-2.5">
                 {/* LinkedIn */}
                 <a
                   href={socialLinks.linkedinUrl}
@@ -176,10 +176,20 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ bioData }) => {
                   rel="noopener noreferrer"
                   title="LinkedIn Profile"
                   aria-label="LinkedIn Profile"
-                  className="group flex flex-col items-center justify-center gap-1.5 py-3 px-2 rounded-xl bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 hover:border-[#0A66C2]/50 hover:bg-[#0A66C2]/10 dark:hover:bg-[#0A66C2]/15 text-slate-700 dark:text-gray-200 hover:text-[#0A66C2] dark:hover:text-sky-400 transition-all duration-200 hover:-translate-y-0.5"
+                  className="group flex flex-col items-center justify-center gap-2 py-3 px-2 rounded-xl bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 hover:border-[#0A66C2]/60 hover:bg-[#0A66C2]/10 dark:hover:bg-[#0A66C2]/20 text-slate-700 dark:text-gray-200 hover:text-[#0A66C2] dark:hover:text-sky-300 transition-all duration-200 hover:-translate-y-0.5"
                 >
-                  <svg className="w-5 h-5 fill-current transition-transform duration-200 group-hover:scale-110" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z" />
+                  <svg
+                    className="w-8 h-8 transition-all duration-200 group-hover:scale-110 group-hover:drop-shadow-[0_4px_12px_rgba(10,102,194,0.55)]"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <rect x="0.5" y="0.5" width="23" height="23" rx="5.2" fill="#0A66C2" />
+                    <circle cx="7.4" cy="7.5" r="1.45" fill="#FFFFFF" />
+                    <rect x="6.15" y="10.2" width="2.5" height="7.9" rx="0.4" fill="#FFFFFF" />
+                    <path
+                      d="M10.9 10.2h2.4v1.1h.04c.34-.64 1.16-1.32 2.4-1.32 2.56 0 3.04 1.68 3.04 3.88v4.24h-2.54v-3.76c0-.9-.02-2.05-1.25-2.05-1.25 0-1.44.98-1.44 1.98v3.83H10.9v-7.9Z"
+                      fill="#FFFFFF"
+                    />
                   </svg>
                   <span className="text-[11px] font-medium">LinkedIn</span>
                 </a>
@@ -191,10 +201,24 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ bioData }) => {
                   rel="noopener noreferrer"
                   title="Facebook Profile"
                   aria-label="Facebook Profile"
-                  className="group flex flex-col items-center justify-center gap-1.5 py-3 px-2 rounded-xl bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 hover:border-[#1877F2]/50 hover:bg-[#1877F2]/10 dark:hover:bg-[#1877F2]/15 text-slate-700 dark:text-gray-200 hover:text-[#1877F2] dark:hover:text-blue-400 transition-all duration-200 hover:-translate-y-0.5"
+                  className="group flex flex-col items-center justify-center gap-2 py-3 px-2 rounded-xl bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 hover:border-[#1877F2]/60 hover:bg-[#1877F2]/10 dark:hover:bg-[#1877F2]/20 text-slate-700 dark:text-gray-200 hover:text-[#1877F2] dark:hover:text-blue-300 transition-all duration-200 hover:-translate-y-0.5"
                 >
-                  <svg className="w-5 h-5 fill-current transition-transform duration-200 group-hover:scale-110" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M12 2.04c-5.5 0-10 4.49-10 10.02 0 5 3.66 9.15 8.44 9.9v-7H7.9v-2.9h2.54V9.85c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.23.19 2.23.19v2.47h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.45 2.9h-2.33v7a10 10 0 0 0 8.44-9.9c0-5.53-4.5-10.02-10-10.02Z" />
+                  <svg
+                    className="w-8 h-8 transition-all duration-200 group-hover:scale-110 group-hover:drop-shadow-[0_4px_12px_rgba(24,119,242,0.55)]"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <defs>
+                      <clipPath id="fbBadgeClip">
+                        <circle cx="12" cy="12" r="11.5" />
+                      </clipPath>
+                    </defs>
+                    <circle cx="12" cy="12" r="11.5" fill="#1877F2" />
+                    <path
+                      clipPath="url(#fbBadgeClip)"
+                      d="M15.85 15.2l.48-3.15h-3.02V10c0-.86.42-1.7 1.78-1.7h1.38V5.62s-1.25-.21-2.44-.21c-2.5 0-4.13 1.51-4.13 4.25v2.39H7.14v3.15H9.9v8.5h3.41v-8.5h2.54Z"
+                      fill="#FFFFFF"
+                    />
                   </svg>
                   <span className="text-[11px] font-medium">Facebook</span>
                 </a>
@@ -206,10 +230,41 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ bioData }) => {
                   rel="noopener noreferrer"
                   title="Instagram Profile"
                   aria-label="Instagram Profile"
-                  className="group flex flex-col items-center justify-center gap-1.5 py-3 px-2 rounded-xl bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 hover:border-pink-500/50 hover:bg-pink-500/10 dark:hover:bg-pink-500/15 text-slate-700 dark:text-gray-200 hover:text-pink-600 dark:hover:text-pink-400 transition-all duration-200 hover:-translate-y-0.5"
+                  className="group flex flex-col items-center justify-center gap-2 py-3 px-2 rounded-xl bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 hover:border-pink-500/60 hover:bg-pink-500/10 dark:hover:bg-pink-500/15 text-slate-700 dark:text-gray-200 hover:text-pink-600 dark:hover:text-pink-300 transition-all duration-200 hover:-translate-y-0.5"
                 >
-                  <svg className="w-5 h-5 fill-current transition-transform duration-200 group-hover:scale-110" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3Z" />
+                  <svg
+                    className="w-8 h-8 transition-all duration-200 group-hover:scale-110 group-hover:drop-shadow-[0_4px_12px_rgba(221,42,123,0.55)]"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <defs>
+                      <linearGradient id="igBrandGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                        <stop offset="0%" stopColor="#F58529" />
+                        <stop offset="35%" stopColor="#DD2A7B" />
+                        <stop offset="70%" stopColor="#8134AF" />
+                        <stop offset="100%" stopColor="#515BD4" />
+                      </linearGradient>
+                    </defs>
+                    <rect x="0.5" y="0.5" width="23" height="23" rx="6.2" fill="url(#igBrandGrad)" />
+                    <rect
+                      x="4.5"
+                      y="4.5"
+                      width="15"
+                      height="15"
+                      rx="4.2"
+                      fill="none"
+                      stroke="#FFFFFF"
+                      strokeWidth="1.75"
+                    />
+                    <circle
+                      cx="12"
+                      cy="12"
+                      r="3.5"
+                      fill="none"
+                      stroke="#FFFFFF"
+                      strokeWidth="1.75"
+                    />
+                    <circle cx="16.45" cy="7.55" r="1.05" fill="#FFFFFF" />
                   </svg>
                   <span className="text-[11px] font-medium">Instagram</span>
                 </a>
@@ -221,10 +276,22 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ bioData }) => {
                   rel="noopener noreferrer"
                   title="Chat on WhatsApp"
                   aria-label="Chat on WhatsApp"
-                  className="group flex flex-col items-center justify-center gap-1.5 py-3 px-2 rounded-xl bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 hover:border-[#25D366]/50 hover:bg-[#25D366]/10 dark:hover:bg-[#25D366]/15 text-slate-700 dark:text-gray-200 hover:text-emerald-600 dark:hover:text-[#25D366] transition-all duration-200 hover:-translate-y-0.5"
+                  className="group flex flex-col items-center justify-center gap-2 py-3 px-2 rounded-xl bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 hover:border-[#25D366]/60 hover:bg-[#25D366]/10 dark:hover:bg-[#25D366]/15 text-slate-700 dark:text-gray-200 hover:text-emerald-600 dark:hover:text-[#25D366] transition-all duration-200 hover:-translate-y-0.5"
                 >
-                  <svg className="w-5 h-5 fill-current transition-transform duration-200 group-hover:scale-110" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23-1.48 0-2.93-.39-4.19-1.15l-.3-.17-3.12.82.83-3.04-.19-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.24-8.23m4.52 10.22c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.98-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43-.14-.01-.31-.01-.48-.01-.16 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.57.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.08.15-1.18-.07-.11-.23-.17-.48-.29Z" />
+                  <svg
+                    className="w-8 h-8 transition-all duration-200 group-hover:scale-110 group-hover:drop-shadow-[0_4px_12px_rgba(37,211,102,0.55)]"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <circle cx="12" cy="12" r="11.5" fill="#25D366" />
+                    <path
+                      fill="#FFFFFF"
+                      d="M12.03 5.2a6.78 6.78 0 0 0-5.85 10.22L5.3 18.7l3.38-.88a6.77 6.77 0 0 0 3.35.88h.01a6.78 6.78 0 0 0 6.77-6.77 6.78 6.78 0 0 0-6.78-6.73Zm0 12.34h-.01a5.6 5.6 0 0 1-2.86-.78l-.2-.12-2.01.52.54-1.95-.13-.21a5.59 5.59 0 1 1 4.67 2.54Z"
+                    />
+                    <path
+                      fill="#FFFFFF"
+                      d="M15.1 13.73c-.17-.09-1-.49-1.15-.55-.16-.05-.27-.08-.38.09-.12.16-.44.54-.54.66-.1.11-.2.13-.37.04-.17-.08-.71-.26-1.36-.84-.5-.45-.84-1-.94-1.17-.1-.17-.01-.26.07-.34.08-.08.17-.2.26-.3.08-.1.11-.17.17-.28.05-.11.03-.21-.02-.3-.04-.08-.38-.92-.52-1.26-.13-.33-.27-.28-.38-.29h-.33c-.11 0-.3.04-.46.21-.16.17-.6.59-.6 1.43 0 .84.61 1.66.7 1.77.08.12 1.2 1.84 2.91 2.58.41.18.73.28.97.36.41.13.78.11 1.07.07.33-.05 1-.41 1.14-.8.14-.4.14-.74.1-.81-.04-.07-.15-.12-.32-.2Z"
+                    />
                   </svg>
                   <span className="text-[11px] font-medium">WhatsApp</span>
                 </a>
